@@ -67,7 +67,7 @@ runs:
     - name: ⬇️ Setup clusterctl
       shell: bash
       run: |
-        curl -sSL --retry 5 --retry-all-errors https://github.com/kubernetes-sigs/cluster-api/releases/download/v1.10.10/clusterctl-linux-amd64 -o clusterctl && install clusterctl /usr/local/bin/clusterctl
+        curl -sSL --retry 5 --retry-all-errors https://github.com/kubernetes-sigs/cluster-api/releases/download/v1.13.8/clusterctl-linux-amd64 -o clusterctl && install clusterctl /usr/local/bin/clusterctl
     - name: 👷 Deploy management cluster
       id: cluster
       shell: bash
