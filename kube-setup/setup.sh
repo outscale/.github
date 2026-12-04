@@ -14,7 +14,7 @@ octl kube cluster kubeconfig management --profile management > $kubeconfig
 export KUBECONFIG=$kubeconfig
 
 # install API+CAPOSC
-clusterctl init -i outscale || clusterctl upgrade apply --contract v1beta1
+clusterctl upgrade apply --contract v1beta2
 
 # build management cluster manifest
 export OSC_SUBREGION_NAME=${OSC_REGION}a
@@ -57,7 +57,7 @@ kubectl get -n $OSC_CLUSTER_NAME kubeadmcontrolplane.controlplane.cluster.x-k8s.
 done
 echo "waiting for control plane"
 kubectl wait -n $OSC_CLUSTER_NAME --timeout=900s \
-  --for=jsonpath='{.status.initialized}' kubeadmcontrolplane.controlplane.cluster.x-k8s.io/$OSC_CLUSTER_NAME-control-plane
+  --for=jsonpath='{.status.initialization.controlPlaneInitialized}' kubeadmcontrolplane.controlplane.cluster.x-k8s.io/$OSC_CLUSTER_NAME-control-plane
 
 # fetch kubeconfig
 kubeconfig="$GITHUB_WORKSPACE/workload.kubeconfig"
