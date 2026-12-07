@@ -13,9 +13,6 @@ chmod 600 $kubeconfig
 octl kube cluster kubeconfig management --profile management > $kubeconfig
 export KUBECONFIG=$kubeconfig
 
-# install API+CAPOSC
-clusterctl upgrade apply --contract v1beta2
-
 # build management cluster manifest
 export OSC_SUBREGION_NAME=${OSC_REGION}a
 ip=`curl -s -S --retry 5 --retry-all-errors https://api.ipify.org`
