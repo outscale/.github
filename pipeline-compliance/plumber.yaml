@@ -20,7 +20,6 @@ github:
       # Only list owners already inside the workflow's trust boundary.
       trustedOwners:
         - outscale
-
     # ===========================================
     # Actions must come from authorized sources
     # ===========================================
@@ -46,58 +45,50 @@ github:
       # Owner matching is literal and CASE-SENSITIVE, so mixed-case orgs are
       # listed in both their canonical and lowercase forms.
       trustedGithubActions:
-          # ── Plumber ─────────────────────────────────────────────────
-          - getplumber/plumber # Plumber's own GitHub Action
-
-          # ── Docker / container builds ───────────────────────────────
-          - docker/setup-qemu-action # Multi-architecture build support
-          - docker/setup-buildx-action # Docker Buildx
-          - docker/login-action # Container registry authentication
-          - docker/metadata-action # Image tags and metadata
-          - docker/build-push-action # Build and push container images
-
-          # ── Security / supply chain ─────────────────────────────────
-          - ossf/scorecard-action # OpenSSF Scorecard
-          - aquasecurity/trivy-action # Vulnerability scanning with Trivy
-          - anchore/scan-action # Vulnerability scanning with Anchore
-          - anchore/sbom-action # SBOM generation with Syft
-          - sigstore/cosign-installer # Install Cosign
-
-          # ── Kubernetes ──────────────────────────────────────────────
-          - azure/setup-kubectl # Install kubectl
-          - azure/setup-helm # Install Helm
-          - imranismail/setup-kustomize # Install Kustomize
-
-          # ── Infrastructure as Code ──────────────────────────────────
-          - hashicorp/setup-terraform # Install Terraform
-          - hashicorp/setup-packer # Install Packer
-          - opentofu/setup-opentofu # Install OpenTofu
-
-          # ── Go ──────────────────────────────────────────────────────
-          - goreleaser/goreleaser-action # GoReleaser
-          - golangci/golangci-lint-action # golangci-lint
-
-          # ── Python ──────────────────────────────────────────────────
-          - astral-sh/setup-uv # Install uv (Python package manager)
-
-          # ── Rust ────────────────────────────────────────────────────
-          - dtolnay/rust-toolchain # Install Rust toolchains
-          - actions-rust-lang/setup-rust-toolchain # Rust toolchain setup
-          - rust-lang/crates-io-auth-action # crates.io authentication for GitHub Actions
-
-          # ── GitHub automation / releases ────────────────────────────
-          - softprops/action-gh-release # Publish GitHub releases
-          - peter-evans/find-comment # Find issue/PR comments
-          - peter-evans/create-or-update-comment # Manage issue/PR comments
-          - peter-evans/create-pull-request # Create pull requests
-
-          # ── Package managers ────────────────────────────────────────
-          - Homebrew/actions/setup-homebrew # Configure Homebrew
-          - cachix/install-nix-action # Install Nix package manager
-
-          # ── Signing ─────────────────────────────────────────────────
-          - crazy-max/ghaction-import-gpg # Import GPG signing keys
-
+        # ── Plumber ─────────────────────────────────────────────────
+        - getplumber/plumber # Plumber's own GitHub Action
+        # ── Docker / container builds ───────────────────────────────
+        - docker/setup-qemu-action # Multi-architecture build support
+        - docker/setup-buildx-action # Docker Buildx
+        - docker/login-action # Container registry authentication
+        - docker/metadata-action # Image tags and metadata
+        - docker/build-push-action # Build and push container images
+        # ── Security / supply chain ─────────────────────────────────
+        - ossf/scorecard-action # OpenSSF Scorecard
+        - aquasecurity/trivy-action # Vulnerability scanning with Trivy
+        - anchore/scan-action # Vulnerability scanning with Anchore
+        - anchore/sbom-action # SBOM generation with Syft
+        - sigstore/cosign-installer # Install Cosign
+        - gitleaks/gitleaks-action # Runs Gitleaks
+        # ── Kubernetes ──────────────────────────────────────────────
+        - azure/setup-kubectl # Install kubectl
+        - azure/setup-helm # Install Helm
+        - imranismail/setup-kustomize # Install Kustomize
+        # ── Infrastructure as Code ──────────────────────────────────
+        - hashicorp/setup-terraform # Install Terraform
+        - hashicorp/setup-packer # Install Packer
+        - opentofu/setup-opentofu # Install OpenTofu
+        # ── Go ──────────────────────────────────────────────────────
+        - goreleaser/goreleaser-action # GoReleaser
+        - golangci/golangci-lint-action # golangci-lint
+        # ── Python ──────────────────────────────────────────────────
+        - astral-sh/setup-uv # Install uv (Python package manager)
+        # ── Rust ────────────────────────────────────────────────────
+        - dtolnay/rust-toolchain # Install Rust toolchains
+        - actions-rust-lang/setup-rust-toolchain # Rust toolchain setup
+        - rust-lang/crates-io-auth-action # crates.io authentication for GitHub Actions
+        # ── GitHub automation / releases ────────────────────────────
+        - softprops/action-gh-release # Publish GitHub releases
+        - peter-evans/find-comment # Find issue/PR comments
+        - peter-evans/create-or-update-comment # Manage issue/PR comments
+        - peter-evans/create-pull-request # Create pull requests
+        # ── Package managers ────────────────────────────────────────
+        - Homebrew/actions/setup-homebrew # Configure Homebrew
+        - cachix/install-nix-action # Install Nix package manager
+        # ── Signing ─────────────────────────────────────────────────
+        - crazy-max/ghaction-import-gpg # Import GPG signing keys
+        # ── Vault ───────────────────────────────────────────────────
+        - hashicorp/vault-action # Interact with a Vault instance
     # ===========================================
     # Container images must not use forbidden tags
     # ===========================================
@@ -118,7 +109,6 @@ github:
       # list — any image not using an immutable digest reference is
       # flagged.
       containerImagesMustBePinnedByDigest: true
-
     # ===========================================
     # Pipeline must not use Docker-in-Docker
     # ===========================================
@@ -129,7 +119,6 @@ github:
     pipelineMustNotUseDockerInDocker:
       enabled: true
       detectInsecureDaemon: true
-
     # ===========================================
     # Pipeline must not execute unverified scripts
     # ===========================================
@@ -140,7 +129,6 @@ github:
       enabled: true
       trustedUrls: []
       # - https://internal-artifacts.example.com/*
-
     # ===========================================
     # Reusable workflows must not inherit secrets
     # ===========================================
@@ -150,7 +138,6 @@ github:
     # actually needs. Use an explicit secrets map instead.
     reusableWorkflowsMustNotInheritSecrets:
       enabled: true
-
     # ===========================================
     # Checkout must not persist credentials
     # ===========================================
@@ -163,7 +150,6 @@ github:
     # `with: persist-credentials: false`.
     checkoutMustNotPersistCredentials:
       enabled: true
-
     # ===========================================
     # Workflow must not export the entire secrets context
     # ===========================================
@@ -175,7 +161,6 @@ github:
     # secret by name instead.
     workflowMustNotExportEntireSecretsContext:
       enabled: true
-
     # ===========================================
     # Security jobs must not be weakened
     # ===========================================
@@ -216,7 +201,6 @@ github:
         enabled: true
       whenMustNotBeManual:
         enabled: true
-
     # ===========================================
     # Workflow must not inject user input in scripts
     # ===========================================
@@ -227,7 +211,6 @@ github:
     # arbitrary commands with the job's secrets. Bind through `env:` first.
     workflowMustNotInjectUserInputInScripts:
       enabled: true
-
     # ===========================================
     # Workflow must not write untrusted content to $GITHUB_ENV / $GITHUB_PATH
     # ===========================================
@@ -239,7 +222,6 @@ github:
     # reference the shell variable on the redirect line.
     workflowMustNotWriteUntrustedContentToGitHubEnv:
       enabled: true
-
     # ===========================================
     # Workflow must not use dangerous triggers
     # ===========================================
@@ -250,7 +232,6 @@ github:
     # trigger unless secrets are required.
     workflowMustNotUseDangerousTriggers:
       enabled: true
-
     # ===========================================
     # pull_request_target must not check out PR head
     # ===========================================
@@ -260,7 +241,6 @@ github:
     # CVE-2025-30066 vector. Keep fork code under a plain `pull_request` trigger.
     pullRequestTargetMustNotCheckoutHead:
       enabled: true
-
     # ===========================================
     # Workflows must declare permissions
     # ===========================================
@@ -270,7 +250,6 @@ github:
     # enforces least-privilege regardless of the repo default.
     workflowsMustDeclarePermissions:
       enabled: true
-
     # ===========================================
     # Branch must be protected (project governance)
     # ===========================================
@@ -293,7 +272,6 @@ github:
       # Off by default (many projects don't use CODEOWNERS); turn on to require
       # code-owner approval on protected branches.
       codeOwnerApprovalRequired: false
-
     # ============================================================================
     # Workflows must include required actions
     # ============================================================================
@@ -320,7 +298,6 @@ github:
       enabled: false
       # required: myorg/sast-scan AND myorg/policy/.github/workflows/scan.yml
       requiredGroups: []
-
     # ===========================================
     # Workflow must not grant write-all permissions
     # ===========================================
@@ -332,7 +309,6 @@ github:
     # `workflowsMustDeclarePermissions` for the full least-privilege story.
     workflowMustNotGrantPermissionsWriteAll:
       enabled: true
-
     # ===========================================
     # Actions must not use ambiguous tag/branch refs
     # ===========================================
@@ -346,7 +322,6 @@ github:
     # abstains without auth. The finding fires only on a confirmed double-hit.
     externalRefsMustNotCollide:
       enabled: true
-
     # ===========================================
     # Actions must not reference archived repositories
     # ===========================================
@@ -358,7 +333,6 @@ github:
     # Requires GitHub API auth; without it the rule abstains (no finding).
     actionsMustNotBeArchived:
       enabled: true
-
     # ===========================================
     # Actions must pin commits that exist upstream
     # ===========================================
@@ -372,7 +346,6 @@ github:
     # flagged. Requires GitHub API auth; without it the rule abstains.
     actionRefsMustExistUpstream:
       enabled: true
-
     # ===========================================
     # Actions must not carry known CVEs
     # ===========================================
@@ -383,7 +356,6 @@ github:
     # silent. Requires GitHub API auth; without it the rule abstains.
     actionsMustNotCarryKnownCVEs:
       enabled: true
-
     # ===========================================
     # Actions must not execute mutable remote code
     # ===========================================
@@ -395,7 +367,6 @@ github:
     # Requires GitHub API auth; config-free, toggle via `enabled`.
     actionsMustNotExecuteMutableRemoteCode:
       enabled: true
-
     # ===========================================
     # Release workflows must not restore an untrusted cache
     # ===========================================
@@ -409,61 +380,8 @@ github:
     #
     # The action / script inventories below are configurable — extend them for
     # your own tooling instead of waiting for a plumber release.
-    releaseWorkflowsMustNotRestoreUntrustedCache:
+    untrustedTriggersMustNotWriteCache:
       enabled: true
-      # Actions that publish/release artifacts (a job running one restores into
-      # a published build). Add your org's own publish actions.
-      publishActions:
-        - pypa/gh-action-pypi-publish
-        - JS-DevTools/npm-publish
-        - gradle/publish-plugin
-        - softprops/action-gh-release
-        - ncipollo/release-action
-        # goreleaser/goreleaser-action
-        # it can run with --snapshot and therefore isn't inherently a publisher
-        - crazy-max/ghaction-docker-buildx
-        - changesets/action
-      # Cache-restoring actions AND their per-action semantics. mode:
-      #   always  — restores whenever present
-      #   default — restores unless disableInput holds disableValue
-      #   opt-in  — restores only when enableInput names a package manager
-      #             (enableContains further requires that substring in the value)
-      cacheActions:
-        - {action: actions/cache, mode: always}
-        - {action: actions/cache/restore, mode: always}
-        - {action: Swatinem/rust-cache, mode: always}
-        - {action: actions/setup-go, mode: default, disableInput: cache, disableValue: false}
-        - {action: gradle/actions/setup-gradle, mode: default, disableInput: cache-disabled, disableValue: true}
-        - {action: actions/setup-node, mode: opt-in, enableInput: cache}
-        - {action: actions/setup-python, mode: opt-in, enableInput: cache}
-        - {action: actions/setup-java, mode: opt-in, enableInput: cache}
-        - {action: pnpm/action-setup, mode: opt-in, enableInput: cache}
-        - {action: docker/build-push-action, mode: opt-in, enableInput: cache-from, enableContains: type=gha}
-      # Shell commands (regex) that mark a job as release intent even under a
-      # plain push/tag trigger with no publish action.
-      publishScriptPatterns:
-        - '(?i)(npm|pnpm|yarn|bun)\s+publish'
-        - '(?i)cargo\s+publish'
-        - '(?i)twine\s+upload'
-        - '(?i)poetry\s+publish'
-        - '(?i)gh\s+release\s+create'
-        - '(?i)goreleaser\s+release'
-        - '(?i)semantic-release'
-        - '(?i)gradlew?\b[^\n]*\bpublish'
-        - '(?i)\bmvnw?\b[^\n]*\bdeploy\b'
-        - '(?i)dotnet\s+nuget\s+push'
-        - '(?i)gem\s+push'
-        - '(?i)docker\s+push'
-      # Verification-only forms that veto a publish-script match on the same
-      # run block — they never publish anything.
-      publishScriptExcludePatterns:
-        - '(?i)--dry-run'
-        - '(?i)publishToMavenLocal'
-      # Jobs to exempt from this control (glob on `<workflow-file>/<job-id>`).
-      allowedJobs: []
-        # - '*/lint'
-        # - 'release-docs/*'
-
     # ===========================================
     # Pipeline must not enable debug trace
     # ===========================================
