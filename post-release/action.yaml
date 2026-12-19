@@ -27,7 +27,7 @@ runs:
   steps:
     - name: ⬇️ Set up gitsign
       if: ${{ inputs.github_token != '' }}
-      uses: chainguard-dev/actions/setup-gitsign@0bacfe710021b5ad6d8886a53a34c40072f2fc90 # v1.6.36
+      uses: chainguard-dev/actions/setup-gitsign@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
     - name: 📝 Update CHANGELOG
       if: ${{ inputs.changelog != '' }}
       shell: bash
